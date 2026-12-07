@@ -3,265 +3,254 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Moira Benítez · Portfolio de redes</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap">
+<title>Malik · Portfolio de redes</title>
+<meta name="description" content="Portfolio de Moira Benítez: diseño de contenido para redes. Posts, carruseles, historias y reels.">
+<meta property="og:title" content="Malik · Portfolio de redes">
+<meta property="og:description" content="Diseño de contenido para redes de Moira Benítez.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0f0f0f">
+<link rel="icon" type="image/png" href="marca/favicon.png">
 <style>
-/* VOICE: sobria y de galería; el trabajo pone el color, la página no compite.
-   IDEA: una hoja de contactos de estudio: cada proyecto es una tira de piezas reales.
-   PICTURE: las piezas mismas, grandes; los carruseles se deslizan como en Instagram.
-   COLOUR and TYPE: blanco y tinta casi negra, gris piedra de apoyo; Archivo para títulos, Inter para texto.
-   LAYOUT: portada con las mejores piezas del festival, luego un bloque por proyecto: ficha a la izquierda, piezas a la derecha. */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121212);--ink:light-dark(#141414,#efefec);--mute:light-dark(#62605b,#a8a6a0);--line:light-dark(#e4e2dd,#2c2c2a);--tile:light-dark(#f2f1ed,#1d1d1c)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* VOICE: expresiva y segura, minimalismo estructurado con un gesto fluido (sistema Malik).
+   IDEA: un feed curado: cada proyecto se abre como un carrusel que se recorre.
+   PICTURE: la Parca corriendo sobre negro, atravesada por la cinta violeta.
+   COLOUR and TYPE: negro #0F0F0F, blanco #F6F6F6, violeta #5429CC, cinta #957BDD, dorado puntual; Sora titulares, Switzer cuerpo.
+   LAYOUT: héroe a dos columnas, grilla de proyectos filtrable, ficha en diálogo, banda violeta, contacto. */
+@font-face{font-family:Sora;src:url(fonts/Sora-Variable-latin.woff2) format("woff2");font-weight:100 800;font-display:swap}
+@font-face{font-family:Switzer;src:url(fonts/Switzer-400-latin.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Switzer;src:url(fonts/Switzer-600-latin.woff2) format("woff2");font-weight:600;font-display:swap}
+:root{color-scheme:dark;--negro:#0f0f0f;--blanco:#f6f6f6;--marca:#5429cc;--marca-h:#7452d4;--marca-texto:#957bdd;--suave:#d6cdee;--sup:#1d1435;--borde:#381f80;--borde-c:#957bdd;--acento:#f2d357;--resaltado:rgba(206,195,236,.2);--capas:0 4px 0 #a590e1,0 8px 0 #cec3ec;--t:"Sora",system-ui,sans-serif;--c:"Switzer",system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Archivo,Inter,sans-serif;margin:0;text-wrap:balance}
+html{scroll-padding-top:84px;scroll-behavior:smooth}
+body{margin:0;background:var(--negro);color:var(--blanco);font:17px/1.6 var(--c);overflow-x:clip}
+h1,h2,h3{font-family:var(--t);font-weight:700;margin:0;line-height:1.05;text-wrap:balance}
+img{display:block;max-width:100%}
 a{color:inherit}
-.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.band{padding:clamp(40px,6vw,96px) max(5vw,20px)}
 .wrap{max-width:1240px;margin:0 auto}
-img{display:block;width:100%;height:auto;border-radius:6px;background:var(--tile)}
-
-/* portada */
-.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:center}
-.hero h1{font-size:clamp(36px,5vw,52px);line-height:1.05;font-weight:800;letter-spacing:-.01em}
-.hero .role{font-size:20px;margin:14px 0 18px;font-weight:500}
-.hero p{color:var(--mute);margin:0 0 10px;max-width:46ch}
-.facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;padding:0;list-style:none}
-.facts li{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px}
-.mosaic{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:end}
-.mosaic img{box-shadow:0 12px 30px -18px rgba(0,0,0,.45)}
-.mosaic .tall{transform:translateY(-18px)}
-
-.index{display:flex;flex-wrap:wrap;gap:6px 24px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px max(5vw,16px);font-size:15px}
-.index a{text-decoration:none;padding:8px 0;color:var(--mute)}.index a:hover{color:var(--ink)}
-
-/* proyectos */
-.proj{border-top:1px solid var(--line)}
-.proj .wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(24px,4vw,56px)}
-.info{position:sticky;top:24px;align-self:start}
-.kind{font-size:14px;color:var(--mute);margin-bottom:8px}
-.proj h2{font-size:clamp(28px,3.4vw,40px);line-height:1.08;font-weight:700}
-.info p{margin:14px 0 0}
-.info ul{margin:12px 0 0;padding-left:18px}.info li{margin:4px 0}
-.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
-.tags span{font-size:13px;background:var(--tile);border-radius:4px;padding:4px 10px}
-.paid{display:inline-block;font-size:13px;font-weight:600;background:var(--ink);color:var(--bg);border-radius:4px;padding:4px 10px;margin-bottom:12px}
-.pieces{display:grid;gap:28px}
-.cap{font-size:14px;color:var(--mute);margin:10px 0 0}
-.grid{display:grid;grid-template-columns:repeat(var(--c,3),minmax(0,1fr));gap:12px;align-items:start}
-
-/* carrusel */
-.car{position:relative}
-.track{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-width:thin}
-.track img{flex:0 0 min(72%,420px);scroll-snap-align:start}
-.track.wide img{flex-basis:min(82%,520px)}
-.nav{display:flex;gap:8px;margin-top:6px;align-items:center}
-.nav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:18px;cursor:pointer}
-.nav button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
-.nav span{font-size:14px;color:var(--mute);margin-left:6px}
-
-footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
-
-@media(max-width:860px){.hero .wrap,.proj .wrap{grid-template-columns:minmax(0,1fr)}.info{position:static}}
-@media(max-width:600px){.grid{--c:2!important}.mosaic .tall{transform:none}}
-@media(prefers-reduced-motion:no-preference){.track{scroll-behavior:smooth}}
-
-@media print{
-  @page{size:1600px 1000px;margin:48px}
-  :root{color-scheme:light}
-  html,body{background:#fff;color:#141414}
-  .index,.nav,.cap,footer{display:none}
-  .band{padding:0}
-  .hero,.proj{break-after:page;break-inside:avoid}
-  .hero{padding-top:120px}
-  .proj{border:0}
-  .wrap{max-width:none}
-  .hero .wrap{grid-template-columns:5fr 7fr}
-  .proj .wrap{grid-template-columns:3fr 9fr;gap:40px}
-  .info{position:static}
-  .pieces{display:flex;flex-wrap:wrap;gap:12px;align-content:flex-start}
-  .pieces div,.grid,.car,.track{display:contents}
-  .pieces img{height:210px;width:auto;flex:none}
-  .pieces .nav,.pieces .cap{display:none}
-  #fashion .pieces img,#come-saludable .pieces img,#ram .pieces img{height:250px}
-  .mosaic img{box-shadow:none}
-  .mosaic .tall{transform:none}
-  .print-hide{display:contents}
-}
+.over{display:inline-block;font:400 14px/22px var(--c);text-transform:uppercase;letter-spacing:.04em;color:var(--suave);background:var(--resaltado);border-inline:1px solid var(--suave);padding:0 6px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:12px 24px;border-radius:12px;font:600 15px/20px var(--c);text-decoration:none;border:1.5px solid transparent;cursor:pointer;background:none;color:inherit}
+.btn:focus-visible,.chip:focus-visible,.card:focus-visible,.th:focus-visible,.x:focus-visible{outline:2px solid #b5a4e5;outline-offset:3px}
+.btn-m{background:var(--marca);color:var(--blanco)}.btn-m:hover{background:var(--marca-h)}
+.btn-s{border-color:var(--borde-c)}.btn-s:hover{background:var(--sup)}
+.tag{display:inline-flex;align-items:center;font:600 12px/16px var(--c);letter-spacing:.08em;text-transform:uppercase;padding:4px 12px;border-radius:999px;background:var(--marca);color:var(--blanco);white-space:nowrap}
+.tag.oro{background:var(--acento);color:var(--negro)}
+.tag.linea{background:none;border:1px solid var(--borde-c)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 
-<header class="band hero">
-  <div class="wrap">
-    <div>
-      <h1>Moira Benítez</h1>
-      <div class="role">Diseño de contenido para redes</div>
-      <p>Diseño posts, carruseles, historias y reels respetando la identidad de cada marca. Vengo del diseño UX/UI, así que pienso cada pieza como un mensaje corto que se tiene que entender en segundos.</p>
-      <p>Hoy trabajo de forma remota en la gráfica para redes de un festival de animación en Perú.</p>
-      <ul class="facts">
-        <li>Carapachay, Vicente López</li>
-        <li>Remoto y presencial en zona norte</li>
-        <li>Posts · Carruseles · Historias · Reels</li>
-      </ul>
-    </div>
-    <div class="mosaic">
-      <img src="img/ay-bu.jpg" alt="Afiche para Instagram de la proyección El viaje de Bu">
-      <img class="tall" src="img/ay-historia.jpg" alt="Historia de cuenta regresiva: ya faltan 3 días">
-      <img src="img/ay-nimu.jpg" alt="Afiche de la proyección inaugural Nimuendajú">
-    </div>
-  </div>
-</header>
+<style>
+.top{position:sticky;top:0;z-index:5;background:rgba(15,15,15,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--borde)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px max(5vw,20px)}
+.top img{height:40px;width:auto}
+.top nav{display:flex;gap:4px;flex-wrap:wrap}
+.top nav a{text-decoration:none;font:600 15px/20px var(--c);padding:12px 14px;border-radius:8px;color:var(--suave)}
+.top nav a:hover{color:var(--blanco);background:var(--sup)}
+@media(max-width:600px){.top img{height:30px}.top nav a{padding:10px 8px;font-size:14px}}
+</style>
+<header class="top"><div class="wrap">
+<a href="#inicio" aria-label="Malik, inicio"><img src="marca/horizontal-sobre-negro.png" alt="Malik, Expresión creativa" width="463" height="122"></a>
+<nav aria-label="Secciones"><a href="#trabajos">Trabajos</a><a href="#sobre-mi">Sobre mí</a><a href="#contacto">Contacto</a></nav>
+</div></header>
 
-<nav class="index" aria-label="Proyectos">
-  <a href="#aynimation">Festival Aynimation</a>
-  <a href="#fashion">Fashion Store</a>
-  <a href="#come-saludable">Come Saludable</a>
-  <a href="#ram">RAM Taekwon-Do</a>
-</nav>
-
-<section class="band proj" id="aynimation">
-  <div class="wrap">
-    <div class="info">
-      <span class="paid">Trabajo pago · remoto</span>
-      <div class="kind">Festival de animación · Trujillo, Perú · 2026</div>
-      <h2>Aynimation, IV edición</h2>
-      <p>Empecé como voluntaria del festival, en equipo y en contacto directo con la diseñadora líder. Después la productora me contrató para seguir con la producción gráfica post festival para redes.</p>
-      <ul>
-        <li>Aplicar la identidad del festival con coherencia en todas las piezas.</li>
-        <li>Diseñar posts, carruseles e historias, y adaptarlos a cada formato y plataforma.</li>
-        <li>Editar reels y armar un brochure del festival.</li>
-        <li>Coordinar entregas y fechas con producción y comunicación.</li>
-      </ul>
-      <div class="tags"><span>Identidad de terceros</span><span>Post 4:5</span><span>Historia 9:16</span><span>Carrusel</span><span>16:9</span></div>
-    </div>
-    <div class="pieces">
-      <div>
-        <div class="grid" style="--c:3">
-          <img src="img/ay-latam.jpg" alt="Post de la Selección Oficial Latinoamérica">
-          <img src="img/ay-bu.jpg" alt="Post de la proyección El viaje de Bu">
-          <img src="img/ay-nimu.jpg" alt="Post de la proyección inaugural Nimuendajú">
-        </div>
-        <p class="cap">Posts de programación, formato 4:5.</p>
-      </div>
-      <div class="grid" style="--c:12">
-        <div style="grid-column:span 4"><img src="img/ay-historia.jpg" alt="Historia: ya faltan 3 días"><p class="cap">Historia de cuenta regresiva, 9:16.</p></div>
-        <div style="grid-column:span 8"><img src="img/ay-latam-h.jpg" alt="Pieza horizontal de Tinku, Selección Oficial"><p class="cap">Adaptación horizontal de la Selección Oficial.</p></div>
-      </div>
-      <div class="car">
-        <div class="track wide" id="t-ay">
-          <img src="img/ay-s9.jpg" alt="Carrusel del Programa de Asesorías: portada">
-          <img src="img/ay-portada.jpg" alt="Carrusel: foto de la asesoría 1">
-          <img src="img/ay-s1.jpg" alt="Carrusel: foto de la asesoría 2">
-          <img src="img/ay-s2.jpg" alt="Carrusel: foto de la asesoría 3">
-          <img src="img/ay-s3.jpg" alt="Carrusel: foto de la asesoría 4">
-        </div>
-        <div class="nav"><button data-t="t-ay" data-d="-1" aria-label="Anterior">←</button><button data-t="t-ay" data-d="1" aria-label="Siguiente">→</button><span>Carrusel del Programa de Asesorías, 5 slides</span></div>
-      </div>
-    </div>
-  </div>
+<style>
+.hero{position:relative;overflow:hidden}
+.hero .cinta{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero .cinta path{fill:none;stroke:var(--marca-texto);stroke-width:44;stroke-linecap:round}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
+.hero h1{font-size:clamp(52px,8.4vw,112px);line-height:.95;letter-spacing:-.02em;margin:20px 0 8px;text-shadow:var(--capas);padding-bottom:10px}
+.hero .sub{font:400 clamp(20px,2.2vw,26px)/1.3 var(--t);color:var(--suave);margin:0 0 20px}
+.hero p.txt{max-width:56ch;margin:0 0 14px}
+.hero .acc{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.hero .loc{font-size:14px;color:var(--suave);margin-top:22px}
+.hero figure{margin:0;position:relative}
+.hero figure img{width:100%;height:auto;animation:corre 6s ease-in-out infinite}
+@keyframes corre{50%{transform:translateY(-10px)}}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr}.hero figure{order:-1;max-width:440px;margin:0 auto}}
+</style>
+<section class="band hero" id="inicio">
+<svg class="cinta" viewBox="0 0 1440 760" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M1500 40 C1220 -20 1060 160 1140 320 C1210 460 1020 560 860 520 C720 485 640 640 760 820"/></svg>
+<div class="wrap">
+<div>
+<span class="over">Portfolio de redes</span>
+<h1>Moira Benítez</h1>
+<p class="sub">Diseño de contenido para redes</p>
+<p class="txt">Diseño posts, carruseles, historias y reels respetando la identidad de cada marca. Vengo del diseño UX/UI, así que pienso cada pieza como un mensaje corto que se tiene que entender en segundos.</p>
+<p class="txt">Hoy trabajo de forma remota en la gráfica para redes de un festival de animación en Perú.</p>
+<div class="acc"><a class="btn btn-m" href="#trabajos">Ver trabajos</a><a class="btn btn-s" href="#contacto">Hablemos</a></div>
+<p class="loc">Carapachay, Vicente López · Remoto y presencial en zona norte</p>
+</div>
+<figure><img src="marca/personaje.png" alt="La Parca de Malik corriendo con su guadaña" width="900" height="601"></figure>
+</div>
 </section>
 
-<section class="band proj" id="fashion">
-  <div class="wrap">
-    <div class="info">
-      <div class="kind">Campaña para redes · proyecto académico</div>
-      <h2>Fashion Store, colección Green Style</h2>
-      <p>Ejercicio de composición publicitaria, color y jerarquía visual en formatos digitales, con Montserrat como tipografía obligatoria.</p>
-      <p>Creé una marca de moda accesible, elegante y sin distinción de género, y su lanzamiento de carteras. El desafío: comunicar una venta agresiva, 60% OFF, sin que la marca pierda estatus.</p>
-      <div class="tags"><span>Post 3:4</span><span>Banner 1752×876</span><span>Mockup de feed</span></div>
-    </div>
-    <div class="pieces">
-      <div>
-        <div class="grid" style="--c:4">
-          <img src="img/fa-post1.jpg" alt="Post de venta Green Style, 60% OFF">
-          <img src="img/fa-post2.jpg" alt="Post de colección Green Style con modelo">
-          <img src="img/fa-mock1.jpg" alt="Mockup del post de venta en el feed de Instagram">
-          <img src="img/fa-mock2.jpg" alt="Mockup del post de colección en el feed de Instagram">
-        </div>
-        <p class="cap">Dos posts 3:4 y cómo se ven en el feed.</p>
-      </div>
-      <div><img src="img/fa-banner.jpg" alt="Banner web de la colección Green Style"><p class="cap">Banner 1752×876.</p></div>
-      <div class="print-hide"><img src="img/fa-portada.jpg" alt="Pieza principal de campaña Green Style"><p class="cap">Pieza principal de campaña.</p></div>
-    </div>
-  </div>
-</section>
+<style>
+.head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:32px}
+.head h2{font-size:clamp(34px,4.6vw,52px)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{min-height:44px;padding:10px 18px;border-radius:999px;border:1px solid var(--borde-c);background:none;color:var(--blanco);font:600 14px/20px var(--c);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--marca);border-color:var(--marca)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,460px),1fr));gap:20px}
+.card{display:flex;flex-direction:column;text-align:left;background:var(--sup);color:var(--blanco);border:0;border-radius:16px;overflow:hidden;cursor:pointer;padding:0;font:inherit;transition:transform .2s}
+.card:hover{transform:translateY(-4px)}
+.card .img{aspect-ratio:4/3;overflow:hidden;background:#000}
+.card .img img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.card:hover .img img{transform:scale(1.04)}
+.card .b{padding:20px 22px 24px;display:flex;flex-direction:column;gap:8px}
+.card .meta{font-size:13px;line-height:18px;color:var(--suave);text-transform:uppercase;letter-spacing:.08em;font-weight:600}
+.card h3{font-size:24px;line-height:1.15}
+.card .fmt{font-size:14px;color:var(--suave)}
+.card .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+.vacio{color:var(--suave)}
+</style>
+<section class="band" id="trabajos"><div class="wrap">
+<div class="head"><div><span class="over">Trabajos</span><h2 style="margin-top:14px">Piezas para redes</h2></div>
+<div class="chips" role="group" aria-label="Filtrar trabajos" id="chips"></div></div>
+<div class="grid" id="grid"></div>
+<p class="vacio" id="vacio" hidden>No hay proyectos en esta categoría todavía.</p>
+</div></section>
 
-<section class="band proj" id="come-saludable">
-  <div class="wrap">
-    <div class="info">
-      <div class="kind">Carrusel de lanzamiento · trabajo final, curso de Diseño UI · 2025</div>
-      <h2>Come Saludable</h2>
-      <p>App de recetas saludables pensada para Argentina: ingredientes locales, filtros por presupuesto y tiempo, y opciones sin TACC, bajas en azúcar o vegetarianas.</p>
-      <p>El reto del carrusel fue traducir un caso de UX a mensajes cortos, con una narrativa que se lea en segundos y cierre con una invitación a descargar la app.</p>
-      <div class="tags"><span>Carrusel 1:1</span><span>Narrativa en slides</span><span>Llamado a la acción</span></div>
-    </div>
-    <div class="pieces">
-      <div class="car">
-        <div class="track" id="t-cs">
-          <img src="img/cs-s0.jpg" alt="Slide 1: Come Saludable, recetas de bienestar">
-          <img src="img/cs-s1.jpg" alt="Slide 2: te ayudamos a mejorar tu alimentación">
-          <img src="img/cs-s2.jpg" alt="Slide 3: no tiene que ser un lujo">
-          <img src="img/cs-s3.jpg" alt="Slide 4: recetas accesibles en 5 minutos">
-          <img src="img/cs-s4.jpg" alt="Slide 5: súmate ahora">
-        </div>
-        <div class="nav"><button data-t="t-cs" data-d="-1" aria-label="Anterior">←</button><button data-t="t-cs" data-d="1" aria-label="Siguiente">→</button><span>Carrusel de 5 slides, 1080×1080</span></div>
-      </div>
-      <div class="grid" style="--c:12">
-        <div style="grid-column:span 4"><img src="img/cs-icon.jpg" alt="Ícono de la app"></div>
-        <div style="grid-column:span 8"><img src="img/cs-app.jpg" alt="Presentación de la app con pantallas"></div>
-      </div>
-    </div>
-  </div>
-</section>
+<style>
+dialog{border:0;padding:0;background:var(--negro);color:var(--blanco);width:min(1120px,100vw - 24px);max-height:calc(100dvh - 24px);border-radius:16px;outline:1px solid var(--borde)}
+dialog::backdrop{background:rgba(15,15,15,.82)}
+.ficha{padding:clamp(20px,4vw,48px);display:flex;flex-direction:column;gap:18px}
+.ficha .cab{display:flex;justify-content:space-between;gap:16px;align-items:start}
+.ficha h2{font-size:clamp(30px,4vw,48px);margin-top:10px}
+.x{flex:none;width:44px;height:44px;border-radius:12px;border:1px solid var(--borde-c);background:none;color:var(--blanco);font-size:22px;cursor:pointer}
+.ficha .cols{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px}
+.ficha p{margin:0 0 12px;max-width:62ch}
+.ficha ul{margin:0;padding-left:20px}.ficha li{margin-bottom:8px}
+.ficha h4{font:600 12px/16px var(--c);letter-spacing:.12em;text-transform:uppercase;color:var(--suave);margin:8px 0 12px}
+.tira{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}
+.th{flex:none;scroll-snap-align:start;border:0;padding:0;background:none;cursor:zoom-in;border-radius:8px;overflow:hidden}
+.th img{height:clamp(180px,26vw,280px);width:auto}
+@media(max-width:700px){.ficha .cols{grid-template-columns:1fr}}
+</style>
+<dialog id="ficha" aria-labelledby="f-tit"><div class="ficha" id="f-body"></div></dialog>
 
-<section class="band proj" id="ram">
-  <div class="wrap">
-    <div class="info">
-      <div class="kind">Carrusel de caso · proyecto colaborativo</div>
-      <h2>RAM, Taekwon-Do ITF Valencia</h2>
-      <p>Rediseñé la app de una escuela de Taekwon-Do para ordenar los contenidos de formación de sus alumnos. Colaboré en una comunidad de diseño y desarrollo, y al ver inconsistencias visuales propuse una guía de estilo propia.</p>
-      <p>El carrusel cuenta ese trabajo en cinco slides: problema, desafío, invitación y créditos, en un formato que nunca había usado.</p>
-      <div class="tags"><span>Carrusel 1:1</span><span>Caso de estudio</span><span>Portadas Behance</span></div>
-    </div>
-    <div class="pieces">
-      <div class="car">
-        <div class="track" id="t-ram">
-          <img src="img/ram-s0.jpg" alt="Slide 1: rediseño de interfaz móvil RAM">
-          <img src="img/ram-s1.jpg" alt="Slide 2: problemática">
-          <img src="img/ram-s2.jpg" alt="Slide 3: desafío">
-          <img src="img/ram-s3.jpg" alt="Slide 4: te invito a conocer el proyecto">
-          <img src="img/ram-s4.jpg" alt="Slide 5: proyecto colaborativo">
-        </div>
-        <div class="nav"><button data-t="t-ram" data-d="-1" aria-label="Anterior">←</button><button data-t="t-ram" data-d="1" aria-label="Siguiente">→</button><span>Carrusel de 5 slides, 1080×1080</span></div>
-      </div>
-      <div class="grid" style="--c:2">
-        <img src="img/ram-be1.jpg" alt="Portada de presentación del proyecto RAM">
-        <img src="img/ram-be2.jpg" alt="Cierre de presentación: muchas gracias por ver">
-      </div>
-    </div>
-  </div>
-</section>
+<style>
+#visor{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;border-radius:0;outline:0;background:rgba(15,15,15,.97)}
+.vis{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:12px;padding:16px}
+.vis .bar{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--suave);font-size:14px}
+.vis .lienzo{display:flex;align-items:center;justify-content:center;min-height:0}
+.vis .lienzo img{max-width:100%;max-height:100%;object-fit:contain;border-radius:8px}
+.vis .nav{display:flex;justify-content:center;gap:12px}
+</style>
+<dialog id="visor" aria-label="Visor de piezas"><div class="vis">
+<div class="bar"><span id="v-txt"></span><button class="x" id="v-cerrar" aria-label="Cerrar visor">×</button></div>
+<div class="lienzo"><img id="v-img" alt=""></div>
+<div class="nav"><button class="btn btn-s" id="v-ant">Anterior</button><button class="btn btn-m" id="v-sig">Siguiente</button></div>
+</div></dialog>
 
-<footer class="band"><div class="wrap">Moira Benítez · Portfolio de redes · Diciembre 2026</div></footer>
+<style>
+.sobre{background:var(--marca);position:relative;overflow:hidden}
+.sobre .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,5vw,72px);align-items:start;position:relative}
+.sobre h2{font-size:clamp(34px,4.6vw,52px);text-shadow:0 4px 0 #381f80,0 8px 0 #1d1435;padding-bottom:8px}
+.sobre .over{color:var(--blanco);border-color:var(--blanco);background:rgba(15,15,15,.2)}
+.pilas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px}
+.pila{background:var(--negro);border-radius:16px;padding:22px}
+.pila h3{font-size:20px;margin-bottom:8px}
+.pila p{margin:0;color:var(--suave);font-size:16px}
+@media(max-width:820px){.sobre .wrap{grid-template-columns:1fr}}
+</style>
+<section class="band sobre" id="sobre-mi"><div class="wrap">
+<div><span class="over">Sobre mí</span><h2 style="margin-top:16px">Mensajes cortos que se entienden en segundos</h2></div>
+<div>
+<p style="margin:0 0 24px;max-width:58ch">Empecé en el diseño UX/UI y hoy me dedico a la gráfica para redes. De ese recorrido me quedó una forma de trabajar: entender a quién le hablo, ordenar la información y recién después darle forma, siempre dentro de la identidad de cada marca.</p>
+<div class="pilas">
+<div class="pila"><h3>Qué diseño</h3><p>Posts, carruseles, historias, reels y piezas horizontales, adaptados a cada formato y plataforma.</p></div>
+<div class="pila"><h3>Cómo trabajo</h3><p>Coordino entregas y fechas con producción y comunicación, en remoto o presencial en zona norte.</p></div>
+<div class="pila"><h3>Ahora</h3><p>Producción gráfica post festival para Aynimation, festival de animación en Trujillo, Perú. <span class="tag oro" style="margin-top:10px">Trabajo actual</span></p></div>
+</div>
+</div>
+</div></section>
+
+<style>
+.contacto .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center}
+.contacto h2{font-size:clamp(40px,6vw,72px);text-shadow:var(--capas);padding-bottom:10px}
+.datos{display:flex;flex-direction:column;gap:12px}
+.dato{display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid var(--borde);flex-wrap:wrap}
+.dato span:first-child{color:var(--suave);font-size:14px;text-transform:uppercase;letter-spacing:.08em;font-weight:600}
+.lk{color:var(--blanco);text-decoration-color:var(--marca-texto);text-underline-offset:4px;overflow-wrap:anywhere}.lk:hover{color:var(--suave)}
+.acc2{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px}
+.aviso{min-height:24px;margin:0;color:var(--suave);font-size:14px}
+@media(max-width:820px){.contacto .wrap{grid-template-columns:1fr}}
+</style>
+<section class="band contacto" id="contacto"><div class="wrap">
+<div><span class="over">Contacto</span><h2 style="margin-top:16px">¿Hablamos?</h2><p style="color:var(--suave);max-width:44ch">Si tenés una marca y querés que sus redes se vean como una sola voz, escribime.</p></div>
+<div class="datos">
+<div class="dato"><span>Zona</span><span>Carapachay, Vicente López</span></div>
+<div class="dato"><span>Modalidad</span><span>Remoto y presencial en zona norte</span></div>
+<div class="dato"><span>Email</span><a class="lk" href="mailto:malikexpresioncreativa@gmail.com">malikexpresioncreativa@gmail.com</a></div>
+<div class="dato"><span>Behance</span><a class="lk" href="https://www.behance.net/moirabenitez">behance.net/moirabenitez</a></div>
+<div class="acc2"><button class="btn btn-m" id="copiar" type="button">Copiar email</button><a class="btn btn-s" href="https://www.behance.net/moirabenitez">Ver Behance</a></div>
+<p class="aviso" id="aviso" role="status"></p>
+</div>
+</div></section>
+
+<style>
+footer{border-top:1px solid var(--borde);padding:28px max(5vw,20px)}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;color:var(--suave);font-size:14px}
+footer img{height:44px;width:auto}
+</style>
+<footer><div class="wrap"><img src="marca/logotipo-sobre-negro.png" alt="Malik, Expresión creativa" width="211" height="84"><span>Moira Elizabeth Benitez · Diseño de contenido para redes</span></div></footer>
 
 <script>
 {
-  const step = (id, d) => {
-    const t = document.getElementById(id);
-    const w = t.firstElementChild.getBoundingClientRect().width + 12;
-    t.scrollBy({left: d * w});
-  };
-  document.querySelectorAll('.nav button').forEach(b =>
-    b.addEventListener('click', () => step(b.dataset.t, +b.dataset.d)));
-  document.querySelectorAll('.track').forEach(t => {
-    t.tabIndex = 0;
-    t.addEventListener('keydown', e => {
-      if (e.key === 'ArrowRight') { e.preventDefault(); step(t.id, 1); }
-      if (e.key === 'ArrowLeft') { e.preventDefault(); step(t.id, -1); }
-    });
-  });
+const P=[
+{id:"aynimation",cat:"pago",tipo:"Trabajo pago · remoto",meta:"Festival de animación · Trujillo, Perú · 2026",t:"Aynimation, IV edición",cover:"ayn-el-viaje-de-bu",fmt:"Posts 4:5 · Historia 9:16 · Pieza 16:9",
+ txt:["Empecé como voluntaria del festival, en equipo y en contacto directo con la diseñadora líder. Después la productora me contrató para seguir con la producción gráfica post festival para redes."],
+ hice:["Apliqué la identidad del festival con coherencia en todas las piezas.","Diseñé posts, carruseles e historias, adaptados a cada formato y plataforma.","Edité reels y armé un brochure del festival.","Coordiné entregas y fechas con producción y comunicación."],
+ g:[["Piezas del festival",[["ayn-seleccion-oficial","Post Selección Oficial Latinoamérica"],["ayn-el-viaje-de-bu","Post El viaje de Bu"],["ayn-nimuendaju","Post Nimuendajú"],["ayn-historia-3-dias","Historia: ya faltan 3 días"],["ayn-tinku","Pieza horizontal Tinku"]]],
+    ["Carrusel del Programa de Asesorías",[["ayn-asesorias-portada","Portada del carrusel de asesorías"],["ayn-asesorias-1","Foto de asesoría"],["ayn-asesorias-2","Foto de asesoría"],["ayn-asesorias-3","Foto de asesoría"],["ayn-asesorias-4","Foto de asesoría"]]]]},
+{id:"fashion",cat:"academico",tipo:"Proyecto académico",meta:"Campaña para redes",t:"Fashion Store, colección Green Style",cover:"fs-principal",fmt:"Posts 3:4 · Mockups de feed · Banner 1752×876",
+ txt:["Ejercicio de composición publicitaria, color y jerarquía visual, con Montserrat como tipografía obligatoria.","Creé una marca de moda accesible y sin distinción de género, y su lanzamiento de carteras. El desafío: comunicar un 60% OFF sin que la marca pierda estatus."],
+ g:[["Piezas",[["fs-principal","Pieza principal Green Style"],["fs-60-off","Post Green Style 60% OFF"],["fs-coleccion","Post Green Style colección"],["fs-feed-1","Mockup de feed"],["fs-feed-2","Mockup de feed"],["fs-banner","Banner Green Style"]]]]},
+{id:"come-saludable",cat:"academico",tipo:"Curso de Diseño UI",meta:"Carrusel de lanzamiento · 2025",t:"Come Saludable",cover:"cs-presentacion",fmt:"Carrusel 1:1 · 5 slides",
+ txt:["App de recetas saludables pensada para Argentina: ingredientes locales, filtros por presupuesto y tiempo, y opciones sin TACC, bajas en azúcar o vegetarianas.","El reto fue traducir un caso de UX a mensajes cortos que se lean en segundos y cierren con una invitación a descargar la app."],
+ g:[["Carrusel",[["cs-slide-1","Slide 1 Come Saludable"],["cs-slide-2","Slide 2"],["cs-slide-3","Slide 3"],["cs-slide-4","Slide 4"],["cs-slide-5","Slide 5"]]],["La app",[["cs-icono","Ícono de la app"],["cs-presentacion","Presentación de la app"]]]]},
+{id:"ram",cat:"colaborativo",tipo:"Proyecto colaborativo",meta:"Carrusel de caso",t:"RAM, Taekwon-Do ITF Valencia",cover:"ram-portada",fmt:"Carrusel 1:1 · 5 slides · Portadas",
+ txt:["Rediseñé la app de una escuela de Taekwon-Do para ordenar los contenidos de formación de sus alumnos, dentro de una comunidad de diseño y desarrollo.","El carrusel cuenta ese trabajo en cinco slides: problema, desafío, invitación y créditos."],
+ g:[["Carrusel",[["ram-slide-1","Slide 1 RAM"],["ram-slide-2","Slide 2 Problemática"],["ram-slide-3","Slide 3 Desafío"],["ram-slide-4","Slide 4 Te invito"],["ram-slide-5","Slide 5 Proyecto colaborativo"]]],["Portadas",[["ram-portada","Portada RAM"],["ram-cierre","Cierre RAM"]]]]}];
+const F=[["todos","Todos"],["pago","Trabajo pago"],["academico","Académico"],["colaborativo","Colaborativo"]];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let filtro="todos";
+try{filtro=localStorage.getItem("malik-filtro")||"todos"}catch(e){}
+function chips(){$("#chips").innerHTML=F.map(([k,n])=>`<button class="chip" data-f="${k}" aria-pressed="${k===filtro}">${n}</button>`).join("")}
+function grid(){
+ const L=P.filter(p=>filtro==="todos"||p.cat===filtro);
+ $("#grid").innerHTML=L.map(p=>`<button class="card" data-id="${p.id}" aria-label="Abrir ${esc(p.t)}"><div class="img"><img src="img/${p.cover}.jpg" alt="" loading="lazy"></div><div class="b"><span class="meta">${esc(p.meta)}</span><h3>${esc(p.t)}</h3><span class="fmt">${esc(p.fmt)}</span><div class="row"><span class="tag ${p.cat==="pago"?"oro":p.cat==="colaborativo"?"linea":""}">${esc(p.tipo)}</span></div></div></button>`).join("");
+ $("#vacio").hidden=L.length>0;
+}
+$("#chips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;filtro=b.dataset.f;try{localStorage.setItem("malik-filtro",filtro)}catch(e){}chips();grid()});
+chips();grid();
+
+const ficha=$("#ficha"),visor=$("#visor");let actual=null,lista=[],pos=0;
+function abrir(id){
+ const p=P.find(x=>x.id===id);if(!p)return;actual=p;
+ lista=p.g.flatMap(([,imgs])=>imgs);
+ let k=0;
+ $("#f-body").innerHTML=`<div class="cab"><div><span class="over">${esc(p.tipo)}</span><h2 id="f-tit">${esc(p.t)}</h2><p style="color:var(--suave);margin:8px 0 0">${esc(p.meta)}</p></div><button class="x" id="f-cerrar" aria-label="Cerrar">×</button></div>
+ <div class="cols"><div>${p.txt.map(t=>`<p>${esc(t)}</p>`).join("")}${p.hice?`<h4>Qué hice</h4><ul>${p.hice.map(h=>`<li>${esc(h)}</li>`).join("")}</ul>`:""}</div><div><h4>Formatos</h4><p>${esc(p.fmt)}</p></div></div>
+ ${p.g.map(([n,imgs])=>`<div><h4>${esc(n)}</h4><div class="tira">${imgs.map(([f,a])=>`<button class="th" data-i="${k++}" aria-label="Ampliar: ${esc(a)}"><img src="img/${f}.jpg" alt="${esc(a)}" loading="lazy"></button>`).join("")}</div></div>`).join("")}`;
+ if(!ficha.open)ficha.showModal();
+ if(location.hash!=="#"+id)history.replaceState(null,"","#"+id);
+}
+function cerrar(){ficha.close()}
+ficha.addEventListener("close",()=>{if(P.some(p=>"#"+p.id===location.hash))history.replaceState(null,"","#trabajos")});
+ficha.addEventListener("click",e=>{if(e.target===ficha)return cerrar();if(e.target.closest("#f-cerrar"))return cerrar();const t=e.target.closest(".th");if(t)ver(+t.dataset.i)});
+$("#grid").addEventListener("click",e=>{const c=e.target.closest(".card");if(c)abrir(c.dataset.id)});
+function ver(i){pos=(i+lista.length)%lista.length;const[f,a]=lista[pos];$("#v-img").src=`img/${f}.jpg`;$("#v-img").alt=a;$("#v-txt").textContent=`${actual.t} · ${a} · ${pos+1} de ${lista.length}`;if(!visor.open)visor.showModal()}
+$("#v-ant").addEventListener("click",()=>ver(pos-1));
+$("#v-sig").addEventListener("click",()=>ver(pos+1));
+$("#v-cerrar").addEventListener("click",()=>visor.close());
+visor.addEventListener("keydown",e=>{if(e.key==="ArrowLeft")ver(pos-1);if(e.key==="ArrowRight")ver(pos+1)});
+$("#copiar").addEventListener("click",async()=>{const m="malikexpresioncreativa@gmail.com";try{await navigator.clipboard.writeText(m);$("#aviso").textContent="Email copiado."}catch(e){$("#aviso").textContent="No se pudo copiar. El email es "+m}});
+function ruta(){const id=location.hash.slice(1);if(P.some(p=>p.id===id))abrir(id)}
+window.addEventListener("hashchange",ruta);ruta();
 }
 </script>
 </body>
