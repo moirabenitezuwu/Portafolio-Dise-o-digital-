@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moira Benítez · Portfolio de redes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* VOICE: sobria y de galería; el trabajo pone el color, la página no compite.
+   IDEA: una hoja de contactos de estudio: cada proyecto es una tira de piezas reales.
+   PICTURE: las piezas mismas, grandes; los carruseles se deslizan como en Instagram.
+   COLOUR and TYPE: blanco y tinta casi negra, gris piedra de apoyo; Archivo para títulos, Inter para texto.
+   LAYOUT: portada con las mejores piezas del festival, luego un bloque por proyecto: ficha a la izquierda, piezas a la derecha. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121212);--ink:light-dark(#141414,#efefec);--mute:light-dark(#62605b,#a8a6a0);--line:light-dark(#e4e2dd,#2c2c2a);--tile:light-dark(#f2f1ed,#1d1d1c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;margin:0;text-wrap:balance}
+a{color:inherit}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+img{display:block;width:100%;height:auto;border-radius:6px;background:var(--tile)}
+
+/* portada */
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(36px,5vw,52px);line-height:1.05;font-weight:800;letter-spacing:-.01em}
+.hero .role{font-size:20px;margin:14px 0 18px;font-weight:500}
+.hero p{color:var(--mute);margin:0 0 10px;max-width:46ch}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;padding:0;list-style:none}
+.facts li{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px}
+.mosaic{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:end}
+.mosaic img{box-shadow:0 12px 30px -18px rgba(0,0,0,.45)}
+.mosaic .tall{transform:translateY(-18px)}
+
+.index{display:flex;flex-wrap:wrap;gap:6px 24px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px max(5vw,16px);font-size:15px}
+.index a{text-decoration:none;padding:8px 0;color:var(--mute)}.index a:hover{color:var(--ink)}
+
+/* proyectos */
+.proj{border-top:1px solid var(--line)}
+.proj .wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(24px,4vw,56px)}
+.info{position:sticky;top:24px;align-self:start}
+.kind{font-size:14px;color:var(--mute);margin-bottom:8px}
+.proj h2{font-size:clamp(28px,3.4vw,40px);line-height:1.08;font-weight:700}
+.info p{margin:14px 0 0}
+.info ul{margin:12px 0 0;padding-left:18px}.info li{margin:4px 0}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.tags span{font-size:13px;background:var(--tile);border-radius:4px;padding:4px 10px}
+.paid{display:inline-block;font-size:13px;font-weight:600;background:var(--ink);color:var(--bg);border-radius:4px;padding:4px 10px;margin-bottom:12px}
+.pieces{display:grid;gap:28px}
+.cap{font-size:14px;color:var(--mute);margin:10px 0 0}
+.grid{display:grid;grid-template-columns:repeat(var(--c,3),minmax(0,1fr));gap:12px;align-items:start}
+
+/* carrusel */
+.car{position:relative}
+.track{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-width:thin}
+.track img{flex:0 0 min(72%,420px);scroll-snap-align:start}
+.track.wide img{flex-basis:min(82%,520px)}
+.nav{display:flex;gap:8px;margin-top:6px;align-items:center}
+.nav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:18px;cursor:pointer}
+.nav button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.nav span{font-size:14px;color:var(--mute);margin-left:6px}
+
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+
+@media(max-width:860px){.hero .wrap,.proj .wrap{grid-template-columns:minmax(0,1fr)}.info{position:static}}
+@media(max-width:600px){.grid{--c:2!important}.mosaic .tall{transform:none}}
+@media(prefers-reduced-motion:no-preference){.track{scroll-behavior:smooth}}
+
+@media print{
+  @page{size:1600px 1000px;margin:48px}
+  :root{color-scheme:light}
+  html,body{background:#fff;color:#141414}
+  .index,.nav,.cap,footer{display:none}
+  .band{padding:0}
+  .hero,.proj{break-after:page;break-inside:avoid}
+  .hero{padding-top:120px}
+  .proj{border:0}
+  .wrap{max-width:none}
+  .hero .wrap{grid-template-columns:5fr 7fr}
+  .proj .wrap{grid-template-columns:3fr 9fr;gap:40px}
+  .info{position:static}
+  .pieces{display:flex;flex-wrap:wrap;gap:12px;align-content:flex-start}
+  .pieces div,.grid,.car,.track{display:contents}
+  .pieces img{height:210px;width:auto;flex:none}
+  .pieces .nav,.pieces .cap{display:none}
+  #fashion .pieces img,#come-saludable .pieces img,#ram .pieces img{height:250px}
+  .mosaic img{box-shadow:none}
+  .mosaic .tall{transform:none}
+  .print-hide{display:contents}
+}
+</style>
+</head>
+<body>
+
+<header class="band hero">
+  <div class="wrap">
+    <div>
+      <h1>Moira Benítez</h1>
+      <div class="role">Diseño de contenido para redes</div>
+      <p>Diseño posts, carruseles, historias y reels respetando la identidad de cada marca. Vengo del diseño UX/UI, así que pienso cada pieza como un mensaje corto que se tiene que entender en segundos.</p>
+      <p>Hoy trabajo de forma remota en la gráfica para redes de un festival de animación en Perú.</p>
+      <ul class="facts">
+        <li>Carapachay, Vicente López</li>
+        <li>Remoto y presencial en zona norte</li>
+        <li>Posts · Carruseles · Historias · Reels</li>
+      </ul>
+    </div>
+    <div class="mosaic">
+      <img src="img/ay-bu.jpg" alt="Afiche para Instagram de la proyección El viaje de Bu">
+      <img class="tall" src="img/ay-historia.jpg" alt="Historia de cuenta regresiva: ya faltan 3 días">
+      <img src="img/ay-nimu.jpg" alt="Afiche de la proyección inaugural Nimuendajú">
+    </div>
+  </div>
+</header>
+
+<nav class="index" aria-label="Proyectos">
+  <a href="#aynimation">Festival Aynimation</a>
+  <a href="#fashion">Fashion Store</a>
+  <a href="#come-saludable">Come Saludable</a>
+  <a href="#ram">RAM Taekwon-Do</a>
+</nav>
+
+<section class="band proj" id="aynimation">
+  <div class="wrap">
+    <div class="info">
+      <span class="paid">Trabajo pago · remoto</span>
+      <div class="kind">Festival de animación · Trujillo, Perú · 2026</div>
+      <h2>Aynimation, IV edición</h2>
+      <p>Empecé como voluntaria del festival, en equipo y en contacto directo con la diseñadora líder. Después la productora me contrató para seguir con la producción gráfica post festival para redes.</p>
+      <ul>
+        <li>Aplicar la identidad del festival con coherencia en todas las piezas.</li>
+        <li>Diseñar posts, carruseles e historias, y adaptarlos a cada formato y plataforma.</li>
+        <li>Editar reels y armar un brochure del festival.</li>
+        <li>Coordinar entregas y fechas con producción y comunicación.</li>
+      </ul>
+      <div class="tags"><span>Identidad de terceros</span><span>Post 4:5</span><span>Historia 9:16</span><span>Carrusel</span><span>16:9</span></div>
+    </div>
+    <div class="pieces">
+      <div>
+        <div class="grid" style="--c:3">
+          <img src="img/ay-latam.jpg" alt="Post de la Selección Oficial Latinoamérica">
+          <img src="img/ay-bu.jpg" alt="Post de la proyección El viaje de Bu">
+          <img src="img/ay-nimu.jpg" alt="Post de la proyección inaugural Nimuendajú">
+        </div>
+        <p class="cap">Posts de programación, formato 4:5.</p>
+      </div>
+      <div class="grid" style="--c:12">
+        <div style="grid-column:span 4"><img src="img/ay-historia.jpg" alt="Historia: ya faltan 3 días"><p class="cap">Historia de cuenta regresiva, 9:16.</p></div>
+        <div style="grid-column:span 8"><img src="img/ay-latam-h.jpg" alt="Pieza horizontal de Tinku, Selección Oficial"><p class="cap">Adaptación horizontal de la Selección Oficial.</p></div>
+      </div>
+      <div class="car">
+        <div class="track wide" id="t-ay">
+          <img src="img/ay-s9.jpg" alt="Carrusel del Programa de Asesorías: portada">
+          <img src="img/ay-portada.jpg" alt="Carrusel: foto de la asesoría 1">
+          <img src="img/ay-s1.jpg" alt="Carrusel: foto de la asesoría 2">
+          <img src="img/ay-s2.jpg" alt="Carrusel: foto de la asesoría 3">
+          <img src="img/ay-s3.jpg" alt="Carrusel: foto de la asesoría 4">
+        </div>
+        <div class="nav"><button data-t="t-ay" data-d="-1" aria-label="Anterior">←</button><button data-t="t-ay" data-d="1" aria-label="Siguiente">→</button><span>Carrusel del Programa de Asesorías, 5 slides</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band proj" id="fashion">
+  <div class="wrap">
+    <div class="info">
+      <div class="kind">Campaña para redes · proyecto académico</div>
+      <h2>Fashion Store, colección Green Style</h2>
+      <p>Ejercicio de composición publicitaria, color y jerarquía visual en formatos digitales, con Montserrat como tipografía obligatoria.</p>
+      <p>Creé una marca de moda accesible, elegante y sin distinción de género, y su lanzamiento de carteras. El desafío: comunicar una venta agresiva, 60% OFF, sin que la marca pierda estatus.</p>
+      <div class="tags"><span>Post 3:4</span><span>Banner 1752×876</span><span>Mockup de feed</span></div>
+    </div>
+    <div class="pieces">
+      <div>
+        <div class="grid" style="--c:4">
+          <img src="img/fa-post1.jpg" alt="Post de venta Green Style, 60% OFF">
+          <img src="img/fa-post2.jpg" alt="Post de colección Green Style con modelo">
+          <img src="img/fa-mock1.jpg" alt="Mockup del post de venta en el feed de Instagram">
+          <img src="img/fa-mock2.jpg" alt="Mockup del post de colección en el feed de Instagram">
+        </div>
+        <p class="cap">Dos posts 3:4 y cómo se ven en el feed.</p>
+      </div>
+      <div><img src="img/fa-banner.jpg" alt="Banner web de la colección Green Style"><p class="cap">Banner 1752×876.</p></div>
+      <div class="print-hide"><img src="img/fa-portada.jpg" alt="Pieza principal de campaña Green Style"><p class="cap">Pieza principal de campaña.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band proj" id="come-saludable">
+  <div class="wrap">
+    <div class="info">
+      <div class="kind">Carrusel de lanzamiento · trabajo final, curso de Diseño UI · 2025</div>
+      <h2>Come Saludable</h2>
+      <p>App de recetas saludables pensada para Argentina: ingredientes locales, filtros por presupuesto y tiempo, y opciones sin TACC, bajas en azúcar o vegetarianas.</p>
+      <p>El reto del carrusel fue traducir un caso de UX a mensajes cortos, con una narrativa que se lea en segundos y cierre con una invitación a descargar la app.</p>
+      <div class="tags"><span>Carrusel 1:1</span><span>Narrativa en slides</span><span>Llamado a la acción</span></div>
+    </div>
+    <div class="pieces">
+      <div class="car">
+        <div class="track" id="t-cs">
+          <img src="img/cs-s0.jpg" alt="Slide 1: Come Saludable, recetas de bienestar">
+          <img src="img/cs-s1.jpg" alt="Slide 2: te ayudamos a mejorar tu alimentación">
+          <img src="img/cs-s2.jpg" alt="Slide 3: no tiene que ser un lujo">
+          <img src="img/cs-s3.jpg" alt="Slide 4: recetas accesibles en 5 minutos">
+          <img src="img/cs-s4.jpg" alt="Slide 5: súmate ahora">
+        </div>
+        <div class="nav"><button data-t="t-cs" data-d="-1" aria-label="Anterior">←</button><button data-t="t-cs" data-d="1" aria-label="Siguiente">→</button><span>Carrusel de 5 slides, 1080×1080</span></div>
+      </div>
+      <div class="grid" style="--c:12">
+        <div style="grid-column:span 4"><img src="img/cs-icon.jpg" alt="Ícono de la app"></div>
+        <div style="grid-column:span 8"><img src="img/cs-app.jpg" alt="Presentación de la app con pantallas"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band proj" id="ram">
+  <div class="wrap">
+    <div class="info">
+      <div class="kind">Carrusel de caso · proyecto colaborativo</div>
+      <h2>RAM, Taekwon-Do ITF Valencia</h2>
+      <p>Rediseñé la app de una escuela de Taekwon-Do para ordenar los contenidos de formación de sus alumnos. Colaboré en una comunidad de diseño y desarrollo, y al ver inconsistencias visuales propuse una guía de estilo propia.</p>
+      <p>El carrusel cuenta ese trabajo en cinco slides: problema, desafío, invitación y créditos, en un formato que nunca había usado.</p>
+      <div class="tags"><span>Carrusel 1:1</span><span>Caso de estudio</span><span>Portadas Behance</span></div>
+    </div>
+    <div class="pieces">
+      <div class="car">
+        <div class="track" id="t-ram">
+          <img src="img/ram-s0.jpg" alt="Slide 1: rediseño de interfaz móvil RAM">
+          <img src="img/ram-s1.jpg" alt="Slide 2: problemática">
+          <img src="img/ram-s2.jpg" alt="Slide 3: desafío">
+          <img src="img/ram-s3.jpg" alt="Slide 4: te invito a conocer el proyecto">
+          <img src="img/ram-s4.jpg" alt="Slide 5: proyecto colaborativo">
+        </div>
+        <div class="nav"><button data-t="t-ram" data-d="-1" aria-label="Anterior">←</button><button data-t="t-ram" data-d="1" aria-label="Siguiente">→</button><span>Carrusel de 5 slides, 1080×1080</span></div>
+      </div>
+      <div class="grid" style="--c:2">
+        <img src="img/ram-be1.jpg" alt="Portada de presentación del proyecto RAM">
+        <img src="img/ram-be2.jpg" alt="Cierre de presentación: muchas gracias por ver">
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="band"><div class="wrap">Moira Benítez · Portfolio de redes · Diciembre 2026</div></footer>
+
+<script>
+{
+  const step = (id, d) => {
+    const t = document.getElementById(id);
+    const w = t.firstElementChild.getBoundingClientRect().width + 12;
+    t.scrollBy({left: d * w});
+  };
+  document.querySelectorAll('.nav button').forEach(b =>
+    b.addEventListener('click', () => step(b.dataset.t, +b.dataset.d)));
+  document.querySelectorAll('.track').forEach(t => {
+    t.tabIndex = 0;
+    t.addEventListener('keydown', e => {
+      if (e.key === 'ArrowRight') { e.preventDefault(); step(t.id, 1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); step(t.id, -1); }
+    });
+  });
+}
+</script>
+</body>
+</html>
